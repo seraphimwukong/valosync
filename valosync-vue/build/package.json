@@ -1,0 +1,15 @@
+{
+  "name": "@valosync/build",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "企业级 Vite 配置拆分（web/mobile 共用组装入口）",
+  "exports": {
+    "./vite": "./vite/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

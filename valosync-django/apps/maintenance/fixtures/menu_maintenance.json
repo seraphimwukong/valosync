@@ -1,0 +1,128 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 24,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "维修管理",
+      "type": "C",
+      "module": "maintenance",
+      "route_name": null,
+      "route_path": "/maintenance",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 14,
+      "icon": "el-icon-Tools",
+      "redirect": "/maintenance/order"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2401,
+    "fields": {
+      "parent_id": 24,
+      "tree_path": "0,24",
+      "name": "维修工单",
+      "type": "M",
+      "module": "maintenance",
+      "route_name": "MaintenanceOrder",
+      "route_path": "order",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 240101,
+    "fields": {
+      "parent_id": 2401,
+      "tree_path": "0,24,2401",
+      "name": "维修工单查询",
+      "type": "B",
+      "module": "maintenance",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "maintenance:order:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 240102,
+    "fields": {
+      "parent_id": 2401,
+      "tree_path": "0,24,2401",
+      "name": "维修工单新增",
+      "type": "B",
+      "module": "maintenance",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "maintenance:order:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 240103,
+    "fields": {
+      "parent_id": 2401,
+      "tree_path": "0,24,2401",
+      "name": "维修工单编辑",
+      "type": "B",
+      "module": "maintenance",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "maintenance:order:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 240104,
+    "fields": {
+      "parent_id": 2401,
+      "tree_path": "0,24,2401",
+      "name": "维修工单删除",
+      "type": "B",
+      "module": "maintenance",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "maintenance:order:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

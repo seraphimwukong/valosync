@@ -1,0 +1,40 @@
+{
+  "name": "@valosync/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "移动端（UniApp Vue3 + Vite：H5 / 小程序 / App 条件编译）",
+  "scripts": {
+    "dev:h5": "uni --mode dev",
+    "dev:mp-weixin": "uni -p mp-weixin --mode dev",
+    "build": "uni build --mode prod",
+    "build:stag": "uni build --mode stag",
+    "build:mp-weixin": "uni build -p mp-weixin --mode prod",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-5030920261208002",
+    "@dcloudio/uni-app-plus": "3.0.0-5030920261208002",
+    "@dcloudio/uni-components": "3.0.0-5030920261208002",
+    "@dcloudio/uni-h5": "3.0.0-5030920261208002",
+    "@dcloudio/uni-mp-weixin": "3.0.0-5030920261208002",
+    "@valosync/api-client": "workspace:*",
+    "@valosync/base-system": "workspace:*",
+    "@valosync/fuel": "workspace:*",
+    "@valosync/hooks": "workspace:*",
+    "@valosync/hrms": "workspace:*",
+    "@valosync/i18n": "workspace:*",
+    "@valosync/maintenance": "workspace:*",
+    "@valosync/print-template": "workspace:*",
+    "@valosync/stores": "workspace:*",
+    "@valosync/utils": "workspace:*",
+    "@valosync/vehicle": "workspace:*",
+    "@valosync/wms": "workspace:*"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli-shared": "3.0.0-5030920261208002",
+    "@dcloudio/vite-plugin-uni": "3.0.0-5030920261208002",
+    "@valosync/build": "workspace:*"
+  }
+}

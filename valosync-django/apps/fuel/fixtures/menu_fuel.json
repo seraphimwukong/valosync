@@ -1,0 +1,128 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 23,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "油料管理",
+      "type": "C",
+      "module": "fuel",
+      "route_name": null,
+      "route_path": "/fuel",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 13,
+      "icon": "el-icon-Odometer",
+      "redirect": "/fuel/card"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2301,
+    "fields": {
+      "parent_id": 23,
+      "tree_path": "0,23",
+      "name": "油卡管理",
+      "type": "M",
+      "module": "fuel",
+      "route_name": "FuelCard",
+      "route_path": "card",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 230101,
+    "fields": {
+      "parent_id": 2301,
+      "tree_path": "0,23,2301",
+      "name": "油卡管理查询",
+      "type": "B",
+      "module": "fuel",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "fuel:card:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 230102,
+    "fields": {
+      "parent_id": 2301,
+      "tree_path": "0,23,2301",
+      "name": "油卡管理新增",
+      "type": "B",
+      "module": "fuel",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "fuel:card:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 230103,
+    "fields": {
+      "parent_id": 2301,
+      "tree_path": "0,23,2301",
+      "name": "油卡管理编辑",
+      "type": "B",
+      "module": "fuel",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "fuel:card:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 230104,
+    "fields": {
+      "parent_id": 2301,
+      "tree_path": "0,23,2301",
+      "name": "油卡管理删除",
+      "type": "B",
+      "module": "fuel",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "fuel:card:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

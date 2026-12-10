@@ -1,0 +1,66 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "ERP融合平台"
+      }
+    },
+    {
+      "path": "pages/base-system/login",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/fuel/record",
+      "style": {
+        "navigationBarTitleText": "加油登记"
+      }
+    },
+    {
+      "path": "pages/hrms/employee",
+      "style": {
+        "navigationBarTitleText": "员工"
+      }
+    },
+    {
+      "path": "pages/maintenance/work-order",
+      "style": {
+        "navigationBarTitleText": "维修工单"
+      }
+    },
+    {
+      "path": "pages/vehicle/list",
+      "style": {
+        "navigationBarTitleText": "车辆",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/vehicle/detail",
+      "style": {
+        "navigationBarTitleText": "车辆详情"
+      }
+    },
+    {
+      "path": "pages/wms/picking",
+      "style": {
+        "navigationBarTitleText": "现场领料"
+      }
+    },
+    {
+      "path": "pages/wms/stock",
+      "style": {
+        "navigationBarTitleText": "库存查询"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "ERP融合平台",
+    "navigationBarBackgroundColor": "#1f3a68",
+    "backgroundColor": "#f5f7fa"
+  }
+}

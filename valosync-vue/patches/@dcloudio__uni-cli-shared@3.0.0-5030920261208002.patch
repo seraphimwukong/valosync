@@ -1,0 +1,19 @@
+diff --git a/dist/utils.js b/dist/utils.js
+index ff6b2e4ca866b94e6782d5974b039e4626ad5bb5..e7f0ce10bab55cbf44844db00eea7c80063d3b95 100644
+--- a/dist/utils.js
++++ b/dist/utils.js
+@@ -92,7 +92,13 @@ function normalizeMiniProgramFilename(filename, inputDir) {
+     if (!inputDir || !path_1.default.isAbsolute(filename)) {
+         return normalizeNodeModules(filename);
+     }
+-    return normalizeNodeModules(path_1.default.relative(inputDir, filename));
++    // valosync: Monorepo 中位于 inputDir 之外的源码（modules/*、packages/*）映射到 workspace/ 目录，
++    // 避免产物文件名出现 ../ 导致 Rolldown 报 INVALID_OPTION
++    const relative = normalizePath(path_1.default.relative(inputDir, filename));
++    if (relative.startsWith('../') && !relative.includes('node_modules')) {
++        return 'workspace/' + relative.replace(/^(\.\.\/)+/, '');
++    }
++    return normalizeNodeModules(relative);
+ }
+ exports.normalizeMiniProgramFilename = normalizeMiniProgramFilename;
+ function normalizeParsePlugins(importer, babelParserPlugins) {

@@ -1,0 +1,36 @@
+{
+  "name": "@valosync/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PC 管理端（Vue3 + Vite8 + Element-Plus）",
+  "scripts": {
+    "dev": "vite --mode dev",
+    "build": "vite build --mode prod && node ../../scripts/check-first-screen.mjs",
+    "build:stag": "vite build --mode stag",
+    "preview": "vite preview --mode prod",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@valosync/api-client": "workspace:*",
+    "@valosync/base-system": "workspace:*",
+    "@valosync/fuel": "workspace:*",
+    "@valosync/hooks": "workspace:*",
+    "@valosync/hrms": "workspace:*",
+    "@valosync/i18n": "workspace:*",
+    "@valosync/lowcode-engine": "workspace:*",
+    "@valosync/maintenance": "workspace:*",
+    "@valosync/print-template": "workspace:*",
+    "@valosync/report": "workspace:*",
+    "@valosync/report-design": "workspace:*",
+    "@valosync/stores": "workspace:*",
+    "@valosync/ui": "workspace:*",
+    "@valosync/utils": "workspace:*",
+    "@valosync/vehicle": "workspace:*",
+    "@valosync/wms": "workspace:*"
+  },
+  "devDependencies": {
+    "@valosync/build": "workspace:*"
+  }
+}

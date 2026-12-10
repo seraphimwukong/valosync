@@ -1,0 +1,170 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 28,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "ERP对接",
+      "type": "C",
+      "module": "erp",
+      "route_name": null,
+      "route_path": "/erp",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 18,
+      "icon": "el-icon-Connection",
+      "redirect": "/erp/sync"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2801,
+    "fields": {
+      "parent_id": 28,
+      "tree_path": "0,28",
+      "name": "同步任务",
+      "type": "M",
+      "module": "erp",
+      "route_name": "ErpSync",
+      "route_path": "sync",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 280101,
+    "fields": {
+      "parent_id": 2801,
+      "tree_path": "0,28,2801",
+      "name": "同步任务查询",
+      "type": "B",
+      "module": "erp",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "erp:sync:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 280102,
+    "fields": {
+      "parent_id": 2801,
+      "tree_path": "0,28,2801",
+      "name": "同步任务新增",
+      "type": "B",
+      "module": "erp",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "erp:sync:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 280103,
+    "fields": {
+      "parent_id": 2801,
+      "tree_path": "0,28,2801",
+      "name": "同步任务编辑",
+      "type": "B",
+      "module": "erp",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "erp:sync:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 280104,
+    "fields": {
+      "parent_id": 2801,
+      "tree_path": "0,28,2801",
+      "name": "同步任务删除",
+      "type": "B",
+      "module": "erp",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "erp:sync:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 280105,
+    "fields": {
+      "parent_id": 2801,
+      "tree_path": "0,28,2801",
+      "name": "执行同步",
+      "type": "B",
+      "module": "erp",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "erp:sync:run",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 5,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 280106,
+    "fields": {
+      "parent_id": 2801,
+      "tree_path": "0,28,2801",
+      "name": "对接配置",
+      "type": "B",
+      "module": "erp",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "erp:config:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 6,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

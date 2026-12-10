@@ -1,0 +1,31 @@
+# deps / build
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+stats.html
+unpackage/
+
+# env：只提交 .env / .env.dev / .env.stag / .env.prod
+.env.local
+.env.*.local
+*.local
+
+# 密钥类文件永不提交
+*secret*
+*Secret*
+*SECRET*
+*.pem
+*.key
+*.p12
+
+# misc
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Claude Code 本地设置
+.claude/settings.local.json

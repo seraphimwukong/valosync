@@ -1,0 +1,10 @@
+{
+  "name": "@valosync/tsconfig",
+  "version": "0.1.0",
+  "private": true,
+  "description": "共享 tsconfig 预设（继承根 tsconfig.base.json 的别名真源）",
+  "files": [
+    "vue.json",
+    "node.json"
+  ]
+}

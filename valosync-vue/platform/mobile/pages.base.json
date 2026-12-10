@@ -1,0 +1,14 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": { "navigationBarTitleText": "ERP融合平台" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "ERP融合平台",
+    "navigationBarBackgroundColor": "#1f3a68",
+    "backgroundColor": "#f5f7fa"
+  }
+}

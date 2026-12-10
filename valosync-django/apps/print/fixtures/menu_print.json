@@ -1,0 +1,149 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 26,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "打印模板",
+      "type": "C",
+      "module": "print",
+      "route_name": null,
+      "route_path": "/print",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 16,
+      "icon": "el-icon-Printer",
+      "redirect": "/print/template"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2601,
+    "fields": {
+      "parent_id": 26,
+      "tree_path": "0,26",
+      "name": "模板设置",
+      "type": "M",
+      "module": "print",
+      "route_name": "PrintTemplate",
+      "route_path": "template",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 260101,
+    "fields": {
+      "parent_id": 2601,
+      "tree_path": "0,26,2601",
+      "name": "模板设置查询",
+      "type": "B",
+      "module": "print",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "print:template:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 260102,
+    "fields": {
+      "parent_id": 2601,
+      "tree_path": "0,26,2601",
+      "name": "模板设置新增",
+      "type": "B",
+      "module": "print",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "print:template:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 260103,
+    "fields": {
+      "parent_id": 2601,
+      "tree_path": "0,26,2601",
+      "name": "模板设置编辑",
+      "type": "B",
+      "module": "print",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "print:template:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 260104,
+    "fields": {
+      "parent_id": 2601,
+      "tree_path": "0,26,2601",
+      "name": "模板设置删除",
+      "type": "B",
+      "module": "print",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "print:template:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 260105,
+    "fields": {
+      "parent_id": 2601,
+      "tree_path": "0,26,2601",
+      "name": "模板渲染测试",
+      "type": "B",
+      "module": "print",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "print:template:render",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 5,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

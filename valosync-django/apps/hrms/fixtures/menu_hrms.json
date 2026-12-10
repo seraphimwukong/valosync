@@ -1,0 +1,128 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 20,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "人力资源",
+      "type": "C",
+      "module": "hrms",
+      "route_name": null,
+      "route_path": "/hrms",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 10,
+      "icon": "el-icon-UserFilled",
+      "redirect": "/hrms/employee"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2001,
+    "fields": {
+      "parent_id": 20,
+      "tree_path": "0,20",
+      "name": "员工档案",
+      "type": "M",
+      "module": "hrms",
+      "route_name": "HrmsEmployee",
+      "route_path": "employee",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 200101,
+    "fields": {
+      "parent_id": 2001,
+      "tree_path": "0,20,2001",
+      "name": "员工档案查询",
+      "type": "B",
+      "module": "hrms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "hrms:employee:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 200102,
+    "fields": {
+      "parent_id": 2001,
+      "tree_path": "0,20,2001",
+      "name": "员工档案新增",
+      "type": "B",
+      "module": "hrms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "hrms:employee:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 200103,
+    "fields": {
+      "parent_id": 2001,
+      "tree_path": "0,20,2001",
+      "name": "员工档案编辑",
+      "type": "B",
+      "module": "hrms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "hrms:employee:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 200104,
+    "fields": {
+      "parent_id": 2001,
+      "tree_path": "0,20,2001",
+      "name": "员工档案删除",
+      "type": "B",
+      "module": "hrms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "hrms:employee:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "name": "@valosync/report",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "报表管理：按 schema 渲染出图",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@valosync/api-client": "workspace:*",
+    "@valosync/utils": "workspace:*",
+    "@valosync/hooks": "workspace:*",
+    "@valosync/stores": "workspace:*",
+    "@valosync/ui": "workspace:*",
+    "@valosync/lowcode-engine": "workspace:*"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -p tsconfig.json"
+  }
+}

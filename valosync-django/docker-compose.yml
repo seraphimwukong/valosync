@@ -1,0 +1,87 @@
+# ValoSync 一键环境（可选）：PostgreSQL 16 + Redis 7 + 后端（uvicorn，HTTP + WebSocket）
+#
+#   docker compose up -d --build          # 默认 dev：读取 .env.dev，自动建库并灌入演示数据
+#   docker compose logs -f backend
+#   docker compose down                   # 停止（数据保留在卷里）
+#   docker compose down -v                # 连数据一起删除，下次 up 会重新初始化
+#
+# 与本机安装的 PostgreSQL/Redis 互不影响：容器端口默认只绑定到 127.0.0.1 的 15432 / 16379，后端 8080。
+# 可覆盖的变量（写在 shell 环境或项目根目录 .env 中，.env 已被 git 忽略）见 README「Docker 启动」。
+name: valosync
+
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: docker/postgres/Dockerfile   # postgres:16-alpine + 初始化脚本 + sql/postgresql
+    image: valosync-postgres:local
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_SUPER_PASSWORD:-postgres_local_only}
+      APP_DB_USER: valosync
+      APP_DB_PASSWORD: ${DB_PASSWORD:-Geron6688}
+      VALOSYNC_INIT_ENVS: ${VALOSYNC_INIT_ENVS:-dev}     # 首次初始化哪些库，例如 "dev stag"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${PG_HOST_PORT:-15432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]   # 走 TCP：首次初始化期间只开 socket，不会提前判为就绪
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]   # 与本机一致：暂不设密码，只在 compose 内网可达
+    volumes:
+      - redisdata:/data
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-16379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    image: valosync-backend:local
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: .env.${DJANGO_ENV:-dev}       # 复用本机环境文件；下面 environment 里的连接信息会覆盖它
+        required: false
+    environment:
+      DJANGO_ENV: ${DJANGO_ENV:-dev}
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: valosync_${DJANGO_ENV:-dev}
+      DB_USER: valosync
+      DB_PASSWORD: ${DB_PASSWORD:-Geron6688}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      # 本机跑着 MinIO/RustFS 时，容器经 host.docker.internal 访问；否则文件上传不可用，其余功能正常
+      S3_ENDPOINT: ${DOCKER_S3_ENDPOINT:-http://host.docker.internal:9000}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      LOG_DIR: /app/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_HOST_PORT:-8080}:8000"
+    volumes:
+      - backendlogs:/app/logs
+
+volumes:
+  pgdata:
+  redisdata:
+  backendlogs:

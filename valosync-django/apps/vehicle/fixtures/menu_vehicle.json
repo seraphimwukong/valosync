@@ -1,0 +1,149 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 22,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "车辆管理",
+      "type": "C",
+      "module": "vehicle",
+      "route_name": null,
+      "route_path": "/vehicle",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 12,
+      "icon": "el-icon-Van",
+      "redirect": "/vehicle/car"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2201,
+    "fields": {
+      "parent_id": 22,
+      "tree_path": "0,22",
+      "name": "车辆档案",
+      "type": "M",
+      "module": "vehicle",
+      "route_name": "VehicleCar",
+      "route_path": "car",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 220101,
+    "fields": {
+      "parent_id": 2201,
+      "tree_path": "0,22,2201",
+      "name": "车辆档案查询",
+      "type": "B",
+      "module": "vehicle",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "vehicle:car:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 220102,
+    "fields": {
+      "parent_id": 2201,
+      "tree_path": "0,22,2201",
+      "name": "车辆档案新增",
+      "type": "B",
+      "module": "vehicle",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "vehicle:car:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 220103,
+    "fields": {
+      "parent_id": 2201,
+      "tree_path": "0,22,2201",
+      "name": "车辆档案编辑",
+      "type": "B",
+      "module": "vehicle",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "vehicle:car:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 220104,
+    "fields": {
+      "parent_id": 2201,
+      "tree_path": "0,22,2201",
+      "name": "车辆档案删除",
+      "type": "B",
+      "module": "vehicle",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "vehicle:car:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 220105,
+    "fields": {
+      "parent_id": 2201,
+      "tree_path": "0,22,2201",
+      "name": "车辆审批",
+      "type": "B",
+      "module": "vehicle",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "vehicle:car:approve",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 5,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

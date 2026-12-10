@@ -1,0 +1,20 @@
+{
+  "name": "@valosync/hooks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "跨端组合式函数：useDict / usePermission / useRequest",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@valosync/stores": "workspace:*"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -p tsconfig.json"
+  }
+}

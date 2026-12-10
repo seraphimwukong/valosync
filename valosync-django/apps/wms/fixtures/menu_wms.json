@@ -1,0 +1,149 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 21,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "仓储管理",
+      "type": "C",
+      "module": "wms",
+      "route_name": null,
+      "route_path": "/wms",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 11,
+      "icon": "el-icon-Box",
+      "redirect": "/wms/warehouse"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2101,
+    "fields": {
+      "parent_id": 21,
+      "tree_path": "0,21",
+      "name": "仓库管理",
+      "type": "M",
+      "module": "wms",
+      "route_name": "WmsWarehouse",
+      "route_path": "warehouse",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 210101,
+    "fields": {
+      "parent_id": 2101,
+      "tree_path": "0,21,2101",
+      "name": "仓库管理查询",
+      "type": "B",
+      "module": "wms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "wms:warehouse:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 210102,
+    "fields": {
+      "parent_id": 2101,
+      "tree_path": "0,21,2101",
+      "name": "仓库管理新增",
+      "type": "B",
+      "module": "wms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "wms:warehouse:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 210103,
+    "fields": {
+      "parent_id": 2101,
+      "tree_path": "0,21,2101",
+      "name": "仓库管理编辑",
+      "type": "B",
+      "module": "wms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "wms:warehouse:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 210104,
+    "fields": {
+      "parent_id": 2101,
+      "tree_path": "0,21,2101",
+      "name": "仓库管理删除",
+      "type": "B",
+      "module": "wms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "wms:warehouse:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 210105,
+    "fields": {
+      "parent_id": 2101,
+      "tree_path": "0,21,2101",
+      "name": "库存查看",
+      "type": "B",
+      "module": "wms",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "wms:stock:view",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 5,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

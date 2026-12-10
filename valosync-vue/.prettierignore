@@ -1,0 +1,11 @@
+node_modules
+dist
+.turbo
+unpackage
+pnpm-lock.yaml
+types/*.d.ts
+platform/mobile/src/pages.json
+CHANGELOG.md
+# 生成产物（pnpm gen:mobile），保持与生成器输出逐字一致
+platform/mobile/src/pages/**
+!platform/mobile/src/pages/index/**

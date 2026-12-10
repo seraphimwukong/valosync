@@ -1,0 +1,170 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 25,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "报表系统",
+      "type": "C",
+      "module": "report",
+      "route_name": null,
+      "route_path": "/report",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 15,
+      "icon": "el-icon-DataAnalysis",
+      "redirect": "/report/center"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2501,
+    "fields": {
+      "parent_id": 25,
+      "tree_path": "0,25",
+      "name": "报表中心",
+      "type": "M",
+      "module": "report",
+      "route_name": "ReportCenter",
+      "route_path": "center",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 250101,
+    "fields": {
+      "parent_id": 2501,
+      "tree_path": "0,25,2501",
+      "name": "报表中心查询",
+      "type": "B",
+      "module": "report",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "report:center:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 250102,
+    "fields": {
+      "parent_id": 2501,
+      "tree_path": "0,25,2501",
+      "name": "报表中心新增",
+      "type": "B",
+      "module": "report",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "report:center:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 250103,
+    "fields": {
+      "parent_id": 2501,
+      "tree_path": "0,25,2501",
+      "name": "报表中心编辑",
+      "type": "B",
+      "module": "report",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "report:center:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 250104,
+    "fields": {
+      "parent_id": 2501,
+      "tree_path": "0,25,2501",
+      "name": "报表中心删除",
+      "type": "B",
+      "module": "report",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "report:center:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 250105,
+    "fields": {
+      "parent_id": 2501,
+      "tree_path": "0,25,2501",
+      "name": "报表导出",
+      "type": "B",
+      "module": "report",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "report:center:export",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 5,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 250106,
+    "fields": {
+      "parent_id": 2501,
+      "tree_path": "0,25,2501",
+      "name": "跨公司汇总",
+      "type": "B",
+      "module": "report",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "report:cross",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 6,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

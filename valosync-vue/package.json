@@ -1,0 +1,96 @@
+{
+  "name": "valosync",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "ERP融合平台 · 双端 Monorepo（Web + UniApp Mobile）",
+  "type": "module",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "postinstall": "node scripts/check-engines.mjs",
+    "prepare": "husky",
+    "dev:web": "turbo run dev --filter=@valosync/web",
+    "dev:mobile": "turbo run dev:h5 --filter=@valosync/mobile",
+    "dev:mp-weixin": "turbo run dev:mp-weixin --filter=@valosync/mobile",
+    "build": "turbo run build",
+    "build:web": "turbo run build --filter=@valosync/web",
+    "build:mobile": "turbo run build --filter=@valosync/mobile",
+    "analyze": "cross-env ANALYZE=true turbo run build --filter=@valosync/web",
+    "lint": "turbo run lint",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "typecheck": "turbo run typecheck",
+    "gen:mobile": "node scripts/gen-mobile-pages.mjs",
+    "check:mobile-pages": "node scripts/gen-mobile-pages.mjs --check",
+    "check:env": "node scripts/check-env.mjs",
+    "check:modules": "node scripts/check-modules.mjs",
+    "check:vite-size": "node scripts/check-vite-size.mjs",
+    "commit": "git-cz",
+    "release": "release-it",
+    "check:first-screen": "node scripts/check-first-screen.mjs",
+    "verify": "pnpm check:env && pnpm check:modules && pnpm check:mobile-pages && pnpm check:vite-size && pnpm lint && pnpm typecheck && pnpm build && pnpm check:first-screen"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "echarts": "^6.0.0",
+    "element-plus": "^2.14.9",
+    "pinia": "^3.0.0",
+    "vue": "^3.5.47",
+    "vue-echarts": "^8.3.2",
+    "vue-i18n": "^11.4.27",
+    "vue-router": "^4.6.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@dcloudio/types": "3.4.31",
+    "@eslint/js": "^10.0.1",
+    "@release-it/conventional-changelog": "^12.0.2",
+    "@types/node": "^24.19.4",
+    "@valosync/eslint-config": "workspace:*",
+    "@valosync/tsconfig": "workspace:*",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "commitizen": "^6.0.0",
+    "cross-env": "^10.0.0",
+    "cz-git": "^1.14.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-import-x": "^4.19.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.6.0",
+    "release-it": "^21.2.0",
+    "rollup-plugin-visualizer": "^7.3.0",
+    "sass-embedded": "^1.109.0",
+    "terser": "^5.51.4",
+    "turbo": "^2.11.14",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "unplugin-auto-import": "^21.1.0",
+    "unplugin-vue-components": "^32.1.0",
+    "vite": "^8.4.2",
+    "vite-plugin-compression2": "^2.5.4",
+    "vue-eslint-parser": "^10.4.2",
+    "vue-tsc": "^3.4.1"
+  },
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-git"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,vue,js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{scss,css,json,md}": [
+      "prettier --write"
+    ]
+  }
+}

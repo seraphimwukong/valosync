@@ -1,0 +1,13 @@
+diff --git a/dist/plugins/mainJs.js b/dist/plugins/mainJs.js
+index b9882e63c06e9ab3fd80b8e081bdf6d691b4226d..937a47341610382d2e98179ff89bebda5153efea 100644
+--- a/dist/plugins/mainJs.js
++++ b/dist/plugins/mainJs.js
+@@ -29,7 +29,7 @@ function uniMainJsPlugin(options = {}) {
+                     const inputDir = process.env.UNI_INPUT_DIR;
+                     const globalComponentOptions = {
+                         inputDir,
+-                        resolve: this.resolve,
++                        resolve: this.resolve.bind(this), // valosync: Rolldown(Vite 8) 插件上下文方法需绑定 this
+                         normalizeComponentName,
+                         root: independentRoot,
+                     };

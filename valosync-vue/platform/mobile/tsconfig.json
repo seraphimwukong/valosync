@@ -1,0 +1,15 @@
+{
+  "extends": "../../packages/tsconfig/vue.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client", "@dcloudio/types"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@web/*": ["../web/src/*"],
+      "@mobile/*": ["./src/*"],
+      "@modules/*": ["../../modules/*"],
+      "@packages/*": ["../../packages/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "../../types/*.d.ts"],
+  "exclude": ["node_modules", "dist", "unpackage"]
+}

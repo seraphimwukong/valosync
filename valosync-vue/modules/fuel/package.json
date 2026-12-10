@@ -1,0 +1,24 @@
+{
+  "name": "@valosync/fuel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "油料：加油记录",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@valosync/api-client": "workspace:*",
+    "@valosync/utils": "workspace:*",
+    "@valosync/hooks": "workspace:*",
+    "@valosync/stores": "workspace:*",
+    "@valosync/ui": "workspace:*"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -p tsconfig.json"
+  }
+}

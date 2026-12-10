@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1
+# ValoSync 后端镜像：多阶段构建，非 root 运行，uvicorn 同时承载 HTTP + WebSocket（config.asgi）。
+#   docker build -f Dockerfile.backend -t valosync-backend .
+# 镜像里不含任何 .env.*（见 .dockerignore），运行时由 docker-compose 的 env_file / environment 注入。
+
+ARG PYTHON_VERSION=3.13
+
+# ---------- 构建阶段：安装依赖到独立 venv ----------
+FROM python:${PYTHON_VERSION}-slim AS builder
+ENV PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt /tmp/requirements.txt
+RUN python -m venv /opt/venv \
+    && /opt/venv/bin/pip install -r /tmp/requirements.txt
+
+# ---------- 运行阶段 ----------
+FROM python:${PYTHON_VERSION}-slim AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH=/opt/venv/bin:$PATH \
+    DJANGO_ENV=prod \
+    LOG_DIR=/app/logs
+
+RUN groupadd --system app && useradd --system --gid app --home-dir /app --shell /usr/sbin/nologin app
+
+COPY --from=builder /opt/venv /opt/venv
+WORKDIR /app
+COPY --chown=app:app . /app
+RUN chmod +x /app/docker/entrypoint.sh \
+    && mkdir -p /app/logs /app/staticfiles \
+    && chown -R app:app /app/logs /app/staticfiles
+
+USER app
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
+    CMD ["python", "/app/docker/healthcheck.py"]
+ENTRYPOINT ["/app/docker/entrypoint.sh"]
+# 不写 CMD：entrypoint 默认启动 uvicorn（可用 WEB_CONCURRENCY 调整进程数）

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": [".env", ".env.dev", ".env.stag", ".env.prod", "tsconfig.base.json"],
+  "globalEnv": ["VITE_APP_ENV", "ANALYZE", "VITE_API_SIGN_SECRET", "NODE_ENV"],
+  "tasks": {
+    "dev": { "cache": false, "persistent": true },
+    "dev:h5": { "cache": false, "persistent": true, "dependsOn": ["//#gen:mobile"] },
+    "dev:mp-weixin": { "cache": false, "persistent": true, "dependsOn": ["//#gen:mobile"] },
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/build/**",
+        "$TURBO_ROOT$/packages/**",
+        "$TURBO_ROOT$/modules/**"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "lint": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.mjs",
+        "$TURBO_ROOT$/packages/eslint-config/**"
+      ]
+    },
+    "typecheck": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/types/**", "$TURBO_ROOT$/packages/tsconfig/**"]
+    },
+    "//#gen:mobile": {
+      "inputs": [
+        "modules/*/router/mobile.ts",
+        "scripts/gen-mobile-pages.mjs",
+        "platform/mobile/pages.base.json"
+      ],
+      "outputs": ["platform/mobile/src/pages.json", "platform/mobile/src/pages/**"]
+    },
+    "//#check:env": { "cache": false },
+    "//#check:modules": { "cache": false }
+  }
+}

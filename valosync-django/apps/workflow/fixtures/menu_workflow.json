@@ -1,0 +1,149 @@
+[
+  {
+    "model": "system.menu",
+    "pk": 27,
+    "fields": {
+      "parent_id": 0,
+      "tree_path": "0",
+      "name": "工作流",
+      "type": "C",
+      "module": "workflow",
+      "route_name": null,
+      "route_path": "/workflow",
+      "component": "Layout",
+      "perm": null,
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 17,
+      "icon": "el-icon-Share",
+      "redirect": "/workflow/definition"
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 2701,
+    "fields": {
+      "parent_id": 27,
+      "tree_path": "0,27",
+      "name": "流程定义",
+      "type": "M",
+      "module": "workflow",
+      "route_name": "WorkflowDefinition",
+      "route_path": "definition",
+      "component": "placeholder/index",
+      "perm": null,
+      "keep_alive": 1,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": "el-icon-Document",
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 270101,
+    "fields": {
+      "parent_id": 2701,
+      "tree_path": "0,27,2701",
+      "name": "流程定义查询",
+      "type": "B",
+      "module": "workflow",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "workflow:definition:list",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 1,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 270102,
+    "fields": {
+      "parent_id": 2701,
+      "tree_path": "0,27,2701",
+      "name": "流程定义新增",
+      "type": "B",
+      "module": "workflow",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "workflow:definition:create",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 2,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 270103,
+    "fields": {
+      "parent_id": 2701,
+      "tree_path": "0,27,2701",
+      "name": "流程定义编辑",
+      "type": "B",
+      "module": "workflow",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "workflow:definition:update",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 3,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 270104,
+    "fields": {
+      "parent_id": 2701,
+      "tree_path": "0,27,2701",
+      "name": "流程定义删除",
+      "type": "B",
+      "module": "workflow",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "workflow:definition:delete",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 4,
+      "icon": null,
+      "redirect": null
+    }
+  },
+  {
+    "model": "system.menu",
+    "pk": 270105,
+    "fields": {
+      "parent_id": 2701,
+      "tree_path": "0,27,2701",
+      "name": "任务审批",
+      "type": "B",
+      "module": "workflow",
+      "route_name": null,
+      "route_path": null,
+      "component": null,
+      "perm": "workflow:task:approve",
+      "keep_alive": 0,
+      "visible": 1,
+      "platform_only": 0,
+      "sort": 5,
+      "icon": null,
+      "redirect": null
+    }
+  }
+]

@@ -1,0 +1,49 @@
+packages:
+  - 'packages/*'
+  - 'platform/*'
+  - 'modules/*'
+  - 'build'
+
+# 全仓强制统一 Vite 8（包括 @dcloudio/vite-plugin-uni 内部声明的 vite 5.2.8）
+overrides:
+  vite: ^8.4.2
+
+# 公共工具（vue/vite/eslint/typescript/element-plus/vue-tsc/prettier 等）只装在根目录，
+# 子包通过 Node 向上解析与 pnpm 的根 .bin PATH 使用它们
+shamefullyHoist: false
+
+# 允许执行安装脚本的依赖（其余一律忽略）
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  core-js: false
+  core-js-pure: false
+
+minimumReleaseAgeExclude:
+  - sass-embedded-all-unknown@1.109.0
+  - sass-embedded-android-arm64@1.109.0
+  - sass-embedded-android-arm@1.109.0
+  - sass-embedded-android-riscv64@1.109.0
+  - sass-embedded-android-x64@1.109.0
+  - sass-embedded-darwin-arm64@1.109.0
+  - sass-embedded-darwin-x64@1.109.0
+  - sass-embedded-linux-arm64@1.109.0
+  - sass-embedded-linux-arm@1.109.0
+  - sass-embedded-linux-musl-arm64@1.109.0
+  - sass-embedded-linux-musl-arm@1.109.0
+  - sass-embedded-linux-musl-riscv64@1.109.0
+  - sass-embedded-linux-musl-x64@1.109.0
+  - sass-embedded-linux-riscv64@1.109.0
+  - sass-embedded-linux-x64@1.109.0
+  - sass-embedded-unknown-all@1.109.0
+  - sass-embedded-win32-arm64@1.109.0
+  - sass-embedded-win32-x64@1.109.0
+  - sass-embedded@1.109.0
+  - sass@1.109.0
+
+engineStrict: true
+autoInstallPeers: true
+strictPeerDependencies: false
+patchedDependencies:
+  '@dcloudio/uni-cli-shared@3.0.0-5030920261208002': patches/@dcloudio__uni-cli-shared@3.0.0-5030920261208002.patch
+  '@dcloudio/uni-mp-vite@3.0.0-5030920261208002': patches/@dcloudio__uni-mp-vite@3.0.0-5030920261208002.patch

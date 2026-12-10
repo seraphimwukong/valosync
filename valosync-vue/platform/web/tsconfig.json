@@ -1,0 +1,5 @@
+{
+  "extends": "../../packages/tsconfig/vue.json",
+  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "../../types/*.d.ts"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@valosync/stores",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "跨端纯逻辑 Pinia store：token / dict / app",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@valosync/utils": "workspace:*"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -p tsconfig.json"
+  }
+}

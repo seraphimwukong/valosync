@@ -1,0 +1,51 @@
+[project]
+name = "valosync-django"
+version = "0.2.0"
+requires-python = ">=3.12,<3.15"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.pyright]
+reportImplicitRelativeImport = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.dev"
+python_files = ["test_*.py"]
+testpaths = ["apps", "tests"]
+addopts = "-q"
+filterwarnings = [
+    # drf-spectacular 0.28 在 Python 3.14 上用到即将移除的 typing 内部类，第三方问题，不影响结果
+    "ignore:'_UnionGenericAlias' is deprecated:DeprecationWarning:drf_spectacular.*",
+]
+
+[tool.ruff]
+target-version = "py312" # 改成你实际的 Python 版本
+line-length = 100
+extend-exclude = [
+  "**/migrations/*.py",
+  "manage.py",
+]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle 错误
+  "F",   # pyflakes（未用导入、未定义变量）
+  "I",   # isort（导入排序）
+  "UP",  # pyupgrade（现代 Python 语法）
+  "B",   # flake8-bugbear（常见逻辑坑）
+  "DJ",  # flake8-django（Django 专项规则）
+  "SIM", # flake8-simplify
+]
+ignore = [
+  "E501", # 交给 ruff format 控制换行，避免长字符串/URL 报错
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/settings/*.py" = ["F403", "F405"] # 允许拆分 settings 时 import *
+"**/tests/**/*.py" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+

@@ -1,0 +1,11 @@
+{
+  "name": "@valosync/eslint-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "共享 ESLint flat config（插件统一安装在仓库根目录）",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  }
+}

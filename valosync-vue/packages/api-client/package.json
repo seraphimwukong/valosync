@@ -1,0 +1,20 @@
+{
+  "name": "@valosync/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "唯一网络出口：拦截器、签名、401 刷新重试、上传下载、平台适配器",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@valosync/utils": "workspace:*"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -p tsconfig.json"
+  }
+}
